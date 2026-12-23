@@ -72,7 +72,7 @@ gctx.fillStyle='white';gctx.fillRect(145,0,10,400);
 gctx.font='40px serif';gctx.fillText(player,gx,gy);
 if(Math.random()<0.02+level*0.0002)gObs.push({x:20+Math.random()*240,y:-40});
 if(Math.random()<0.01)gItems.push({x:20+Math.random()*240,y:-40});
-document.getElementById('gInfo').innerText='🏃 Score: '+gScore+' | Level: '+gLevel+' | 🎯 500 Goal';
+document.getElementById('gInfo').innerText='🏃 Score: '+gScore+' | Level: '+gLevel+' |+gLevel🎯500 Goal';
 if(Math.abs(o.x-gx)<35&&Math.abs(o.y-gy)<35){gRun=false;alert(gName+' Game Over! Level: '+level)}});
 gItems.forEach(o=>{o.y+=speed;gctx.fillText(item,o.x,o.y);
 if(Math.abs(o.x-gx)<35&&Math.abs(o.y-gy)<35){gScore+=50;o.y=500}});
