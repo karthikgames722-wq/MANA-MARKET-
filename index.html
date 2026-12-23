@@ -46,7 +46,42 @@ location.href='https://wa.me/91'+n+'?text='+encodeURIComponent('🆘 HELP! Nenu 
 <script>
 document.getElementById('d').textContent='📅 '+new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 navigator.geolocation.getCurrentPosition(p=>{fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&current=temperature_2m`).then(r=>r.json()).then(x=>{document.getElementById('w').textContent='🌦 '+x.current.temperature_2m+'°C'})});
-</script>
+<div style="margin:15px;text-align:center">
+<h3>🎮 Games</h3>
+<button onclick="setGame('🏃','🪨','🪙','Oori Parugu')">🏃 Oori Parugu</button>
+<button onclick="setGame('🏏','⚾','⭐','Cricket')">🏏 Cricket</button>
+<button onclick="setGame('🚌','🚗','⛽','Narasapuram to Hyderabad')">🚌 Bus</button>
+<div id="gInfo">Game select chey bro</div>
+<canvas id="game" width="300" height="400" style="background:#333;border-radius:15px"></canvas><br>
+<button onclick="gMove(-1)" style="font-size:25px;padding:10px 25px">⬅️</button>
+<button onclick="gStart()" style="padding:10px 20px">▶️ Start</button>
+<button onclick="gMove(1)" style="font-size:25px;padding:10px 25px">➡️</button>
+</div>
+<script>
+let player='🏃',enemy='🪨',item='🪙',gName='Oori Parugu';
+let gx=130,gy=330,gObs=[],gItems=[],gScore=0,gRun=false;
+let gc=document.getElementById('game'),gctx=gc.getContext('2d');
+function setGame(p,e,i,n){player=p;enemy=e;item=i;gName=n;gStart()}
+function gMove(d){gx=Math.max(10,Math.min(250,gx+d*40))}
+function gStart(){gx=130;gObs=[];gItems=[];gScore=0;gRun=true;gLoop()}
+function gLoop(){
+if(!gRun)return;
+let level=Math.min(500,Math.floor(gScore/300)+1);
+let speed=4+level*0.03;
+gctx.clearRect(0,0,300,400);
+gctx.fillStyle='white';gctx.fillRect(145,0,10,400);
+gctx.font='40px serif';gctx.fillText(player,gx,gy);
+if(Math.random()<0.02+level*0.0002)gObs.push({x:20+Math.random()*240,y:-40});
+if(Math.random()<0.01)gItems.push({x:20+Math.random()*240,y:-40});
+gObs.forEach(o=>{o.y+=speed;gctx.fillText(enemy,o.x,o.y);
+if(Math.abs(o.x-gx)<35&&Math.abs(o.y-gy)<35){gRun=false;alert(gName+' Game Over! Level: '+level)}});
+gItems.forEach(o=>{o.y+=speed;gctx.fillText(item,o.x,o.y);
+if(Math.abs(o.x-gx)<35&&Math.abs(o.y-gy)<35){gScore+=50;o.y=500}});
+gObs=gObs.filter(o=>o.y<420);gItems=gItems.filter(o=>o.y<420);gScore++;
+document.getElementById('gInfo').innerText=gName+' | Level: '+level+' / 500 | Score: '+gScore;
+requestAnimationFrame(gLoop);
+}
+</script></script>
 <script>let deferred;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;install.style.display='block'});
 install.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice}};
