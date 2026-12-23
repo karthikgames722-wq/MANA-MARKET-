@@ -46,6 +46,7 @@ location.href='https://wa.me/91'+n+'?text='+encodeURIComponent('🆘 HELP! Nenu 
 <script>
 document.getElementById('d').textContent='📅 '+new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 navigator.geolocation.getCurrentPosition(p=>{fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&current=temperature_2m`).then(r=>r.json()).then(x=>{document.getElementById('w').textContent='🌦 '+x.current.temperature_2m+'°C'})});
+</script>
 <div style="margin:15px;text-align:center">
 <h3>🎮 Games</h3>
 <button onclick="setGame('🏃','🪨','🪙','Oori Parugu')">🏃 Oori Parugu</button>
