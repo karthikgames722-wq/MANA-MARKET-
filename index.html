@@ -18,7 +18,25 @@ a.btn{display:inline-block;margin:6px 4px;padding:11px 16px;background:#000;colo
 <button onclick="navigator.share({title:'MANA MARKET',url:location.href})" style="background:#22c55e;color:white;border:0;padding:10px 20px;border-radius:20px;margin:10px">🔗 App Link Share Chey</button>
 <input id="q" placeholder="Search worker, work, area...">
 <div id="list">Loading...</div>
-<script><div style="background:#1e293b;margin:15px;padding:15px;border-radius:15px;text-align:center;color:white">
+<script><div style="margin:15px;color:white;font-family:sans-serif">
+<div style="background:#1e293b;padding:15px;border-radius:15px;text-align:center;margin-bottom:10px">
+<p id="d"></p><p id="w">🌦 Weather loading...</p>
+<button onclick="location.href='tel:112'" style="background:red;color:white;border:0;padding:12px 25px;border-radius:20px;font-size:18px">🆘 SOS Ladies Safety - 112</button>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center">
+<a href="https://www.google.com/search?q=petrol+price+today+hyderabad" target="_blank" style="background:#f97316;color:white;padding:15px;border-radius:15px;text-decoration:none">⛽ Petrol Price</a>
+<a href="https://www.google.com/search?q=gold+price+today+hyderabad" target="_blank" style="background:#eab308;color:white;padding:15px;border-radius:15px;text-decoration:none">🥇 Bangaram</a>
+<a href="https://www.google.com/search?q=silver+price+today+hyderabad" target="_blank" style="background:#64748b;color:white;padding:15px;border-radius:15px;text-decoration:none">🥈 Silver</a>
+<a href="https://www.google.com/search?q=ipl+live+score" target="_blank" style="background:#2563eb;color:white;padding:15px;border-radius:15px;text-decoration:none">🏏 IPL Live Score</a>
+<a href="https://www.google.com/search?q=10th+inter+jobs+telangana+notifications" target="_blank" style="background:#16a34a;color:white;padding:15px;border-radius:15px;text-decoration:none">💼 10th / Inter Jobs</a>
+<a href="https://news.google.com/topstories?hl=te&gl=IN" target="_blank" style="background:#dc2626;color:white;padding:15px;border-radius:15px;text-decoration:none">📰 News</a>
+<a href="https://www.google.com/search?q=eroju+rasi+phalalu+telugu" target="_blank" style="background:#9333ea;color:white;padding:15px;border-radius:15px;text-decoration:none">♈ Rasi Phalalu</a>
+<a href="https://www.google.com/search?q=weather+today" target="_blank" style="background:#0891b2;color:white;padding:15px;border-radius:15px;text-decoration:none">🌦 Weather</a>
+</div></div>
+<script>
+document.getElementById('d').textContent='📅 '+new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+navigator.geolocation.getCurrentPosition(p=>{fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&current=temperature_2m`).then(r=>r.json()).then(x=>{document.getElementById('w').textContent='🌦 '+x.current.temperature_2m+'°C'})});
+</script>
 <p id="d"></p><p id="w">🌦 Weather loading...</p>
 <button onclick="location.href='tel:112'" style="background:red;color:white;border:0;padding:12px 25px;border-radius:20px;font-size:18px">🆘 SOS - 112</button>
 </div>
