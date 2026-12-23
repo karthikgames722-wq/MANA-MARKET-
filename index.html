@@ -46,7 +46,35 @@ location.href='https://wa.me/91'+n+'?text='+encodeURIComponent('🆘 HELP! Nenu 
 <a href="https://www.google.com/search?q=telangana+inter+college+holidays+list+academic+calendar" target="_blank" style="display:block;background:#9333ea;color:white;padding:15px;border-radius:15px;text-decoration:none;font-size:18px">🎓 College Holidays Eppudu?</a>
 </div>
 </div></div>
+<div style="margin:15px;text-align:center">
+<h3>🛺 Auto Race</h3>
+<div id="aInfo">Level: 1 / 500 | Score: 0</div>
+<canvas id="auto" width="300" height="400" style="background:#333;border-radius:15px"></canvas><br>
+<button onclick="aMove(-1)" style="font-size:25px;padding:10px 25px">⬅️</button>
+<button onclick="aStart()" style="padding:10px 20px">▶️ Start</button>
+<button onclick="aMove(1)" style="font-size:25px;padding:10px 25px">➡️</button>
+</div>
 <script>
+let ax=130,ay=330,aObs=[],aScore=0,aRun=false;
+let ac=document.getElementById('auto'),actx=ac.getContext('2d');
+function aMove(d){ax=Math.max(10,Math.min(250,ax+d*40))}
+function aStart(){ax=130;aObs=[];aScore=0;aRun=true;aLoop()}
+function aLoop(){
+if(!aRun)return;
+let level=Math.min(500,Math.floor(aScore/300)+1);
+let speed=4+level*0.03;
+actx.clearRect(0,0,300,400);
+actx.fillStyle='white';actx.fillRect(145,0,10,400);
+actx.font='40px serif';actx.fillText('🛺',ax,ay);
+if(Math.random()<0.02+level*0.0002)aObs.push({x:20+Math.random()*240,y:-40});
+aObs.forEach(o=>{o.y+=speed;actx.fillText('🚗',o.x,o.y);
+if(Math.abs(o.x-ax)<35&&Math.abs(o.y-ay)<35){aRun=false;alert('Game Over! Level: '+level)}});
+aObs=aObs.filter(o=>o.y<420);aScore++;
+if(level>=500&&aScore>=150000){aRun=false;alert('500 Levels Complete bro! 🏆')}
+document.getElementById('aInfo').innerText='Level: '+level+' / 500 | Score: '+aScore;
+requestAnimationFrame(aLoop);
+}
+</script><script>
 document.getElementById('d').textContent='📅 '+new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 navigator.geolocation.getCurrentPosition(p=>{fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&current=temperature_2m`).then(r=>r.json()).then(x=>{document.getElementById('w').textContent='🌦 '+x.current.temperature_2m+'°C'})});
 </script>
