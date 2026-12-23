@@ -27,7 +27,7 @@ let rows=[];
 function parse(t){return t.trim().split('\n').map(r=>r.split('","').map(c=>c.replace(/^"|"$/g,'')))}
 function show(){
  list.innerHTML=rows.filter(r=>r.join(' ').toLowerCase().includes(q.value.toLowerCase())).map(r=>`
- <div class="card">${r[8]?`<img src="${r[8]}">`:''}
+ <div class="card">${r[8]?`<img src="IMG-20261223-WA0001.webp">`:''}
  <h2>${r[0]||''}</h2><p><b>${r[1]||''}</b> • ${r[3]||''}</p>
  <p>⭐ ${r[4]||''} • ${r[5]||''} years</p><p>${r[6]||''}</p><p>${r[7]||''}</p>
  <a class="btn" href="tel:${r[2]}">📞 Call</a>
