@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MANA MARKET</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000000">
+<style>
+body{font-family:sans-serif;margin:0;background:#f2f2f2}
+header{background:#000;color:#fff;padding:18px;text-align:center;font-size:24px;font-weight:bold}
+#install{display:none;width:92%;margin:12px auto;padding:15px;background:#000;color:#fff;border:0;border-radius:12px;font-size:18px}
+input{width:92%;display:block;margin:12px auto;padding:14px;border-radius:12px;border:1px solid #ccc;font-size:16px}
+.card{background:#fff;margin:12px;padding:16px;border-radius:16px}
+.card img{width:100%;border-radius:12px}
+a.btn{display:inline-block;margin:6px 4px;padding:11px 16px;background:#000;color:#fff;text-decoration:none;border-radius:10px}
+</style></head><body>
+<header>MANA MARKET</header>
+<button id="install">📲 Install App</button>
+<input id="q" placeholder="Search worker, work, area...">
+<div id="list">Loading...</div>
+<script>
+let deferred;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;install.style.display='block'});
+install.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice}};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+const url='https://docs.google.com/spreadsheets/d/1hnWj9dH9cjMJbgb28cI20fz7P3dXqataL8Wjn5DABS0/gviz/tq?tqx=out:csv';
+let rows=[];
+function parse(t){return t.trim().split('\n').map(r=>r.split('","').map(c=>c.replace(/^"|"$/g,'')))}
+function show(){
+ list.innerHTML=rows.filter(r=>r.join(' ').toLowerCase().includes(q.value.toLowerCase())).map(r=>`
+ <div class="card">${r[8]?`<img src="${r[8]}">`:''}
+ <h2>${r[0]||''}</h2><p><b>${r[1]||''}</b> • ${r[3]||''}</p>
+ <p>⭐ ${r[4]||''} • ${r[5]||''} years</p><p>${r[6]||''}</p><p>${r[7]||''}</p>
+ <a class="btn" href="tel:${r[2]}">📞 Call</a>
+ <a class="btn" href="https://wa.me/91${r[2]}">WhatsApp</a>
+ ${r[9]?`<a class="btn" href="${r[9]}">📍 Map</a>`:''}</div>`).join('')||'No workers found';
+}
+q.oninput=show;
+fetch(url).then(r=>r.text()).then(t=>{rows=parse(t).slice(1);show()}).catch(()=>list.textContent='Sheet load avvaledhu');
+</script></body></html>
