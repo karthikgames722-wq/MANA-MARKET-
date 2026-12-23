@@ -21,7 +21,17 @@ a.btn{display:inline-block;margin:6px 4px;padding:11px 16px;background:#000;colo
 <div style="margin:15px;color:white;font-family:sans-serif">
 <div style="background:#1e293b;padding:15px;border-radius:15px;text-align:center;margin-bottom:10px">
 <p id="d"></p><p id="w">🌦 Weather loading...</p>
-<button onclick="location.href='tel:112'" style="background:red;color:white;border:0;padding:12px 25px;border-radius:20px;font-size:18px">🆘 SOS Ladies Safety - 112</button>
+<button onclick="sos()" style="background:red;color:white;border:0;padding:12px 25px;border-radius:20px;font-size:18px">🆘 SOS Ladies Safety</button>
+<script>
+function sos(){
+let n=localStorage.getItem('parent');
+if(!n){n=prompt('Parents mobile number pettali (10 digits)');if(!n)return;localStorage.setItem('parent',n)}
+navigator.geolocation.getCurrentPosition(p=>{
+let loc='https://maps.google.com/?q='+p.coords.latitude+','+p.coords.longitude;
+location.href='https://wa.me/91'+n+'?text='+encodeURIComponent('🆘 HELP! Nenu danger lo unna. Na live location: '+loc);
+},()=>alert('Location allow chey'));
+}
+</script>
 </div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center">
 <a href="https://www.google.com/search?q=petrol+price+today+hyderabad" target="_blank" style="background:#f97316;color:white;padding:15px;border-radius:15px;text-decoration:none">⛽ Petrol Price</a>
