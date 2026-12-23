@@ -64,7 +64,7 @@ function show(){
  <p>⭐ ${r[4]||''} • ${r[5]||''} years</p><p>${r[6]||''}</p><p>${r[7]||''}</p>
  <a class="btn" href="tel:${r[2]}">📞 Call</a>
  <a class="btn" href="https://wa.me/91${r[2]}">WhatsApp</a>
- ${r[10]?`<a class="btn" href="${r[9}">📍 Map</a>`:''}</div>`).join('')||'No workers found';
+ ${r[10]?`<a class="btn" href="${r[10]}">📍 Map</a>`:''}</div>`).join('')||'No workers found';
 }
 q.oninput=show;
 fetch(url).then(r=>r.text()).then(t=>{rows=parse(t).slice(1);show()}).catch(()=>list.textContent='Sheet load avvaledhu');
