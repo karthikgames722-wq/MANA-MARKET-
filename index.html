@@ -47,6 +47,26 @@ location.href='https://wa.me/91'+n+'?text='+encodeURIComponent('🆘 HELP! Nenu 
 document.getElementById('d').textContent='📅 '+new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 navigator.geolocation.getCurrentPosition(p=>{fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&current=temperature_2m`).then(r=>r.json()).then(x=>{document.getElementById('w').textContent='🌦 '+x.current.temperature_2m+'°C'})});
 </script>
+<div style="text-align:center;color:#000"><h3>🏃 Oori Parugu</h3>
+<p id="oInfo">Score: 0 | Level: 1 / 500</p>
+<canvas id="oGame" width="320" height="400" style="background:#2e7d32"></canvas><br>
+<button onclick="oX-=30">⬅</button>
+<button onclick="oStart()">▶ Start</button>
+<button onclick="oX+=30">➡</button></div>
+<script>
+let oCtx=document.getElementById('oGame').getContext('2d'),oX=140,oScore=0,oRun=false,oObs=[],oCoins=[];
+function oStart(){oX=140;oScore=0;oObs=[];oCoins=[];oRun=true;oLoop()}
+function oLoop(){if(!oRun)return;let level=Math.min(500,Math.floor(oScore/100)+1),speed=3+level*0.02;
+oCtx.clearRect(0,0,320,400);oCtx.fillStyle='#555';oCtx.fillRect(60,0,200,400);oCtx.fillStyle='#fff';for(let i=0;i<6;i++)oCtx.fillRect(155,(oScore*4+i*80)%400,10,40);oCtx.font='35px Arial';for(let i=0;i<6;i++){let y=(oScore*4+i*80)%400;oCtx.fillText('🌳',5,y);oCtx.fillText('🌳',275,y)}oCtx.fillText('🏃',oX,350);
+if(Math.random()<0.02)oObs.push({x:70+Math.random()*170,y:0});
+if(Math.random()<0.015)oCoins.push({x:70+Math.random()*170,y:0});
+oObs.forEach(o=>{o.y+=speed;oCtx.fillText('🪨',o.x,o.y);if(Math.abs(o.x-oX)<30&&Math.abs(o.y-350)<30){oRun=false;alert('Game Over! Level: '+level)}});
+oCoins.forEach(o=>{o.y+=speed;oCtx.fillText('🪙',o.x,o.y);if(Math.abs(o.x-oX)<30&&Math.abs(o.y-350)<30){oScore+=50;o.y=500}});
+oObs=oObs.filter(o=>o.y<420);oCoins=oCoins.filter(o=>o.y<420);oScore++;
+document.getElementById('oInfo').innerText='Score: '+oScore+' | Level: '+level+' / 500';
+if(level>=500){oRun=false;alert('🏆 Win! 500 Levels Complete!');return}
+requestAnimationFrame(oLoop)}
+</script>
 <script>let deferred;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;install.style.display='block'});
 install.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice}};
