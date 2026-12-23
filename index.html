@@ -18,7 +18,7 @@ a.btn{display:inline-block;margin:6px 4px;padding:11px 16px;background:#000;colo
 <button onclick="navigator.share({title:'MANA MARKET',url:location.href})" style="background:#22c55e;color:white;border:0;padding:10px 20px;border-radius:20px;margin:10px">🔗 App Link Share Chey</button>
 <input id="q" placeholder="Search worker, work, area...">
 <div id="list">Loading...</div>
-<script><div style="margin:15px;color:white;font-family:sans-serif">
+<div style="margin:15px;color:white;font-family:sans-serif">
 <div style="background:#1e293b;padding:15px;border-radius:15px;text-align:center;margin-bottom:10px">
 <p id="d"></p><p id="w">🌦 Weather loading...</p>
 <button onclick="location.href='tel:112'" style="background:red;color:white;border:0;padding:12px 25px;border-radius:20px;font-size:18px">🆘 SOS Ladies Safety - 112</button>
@@ -38,7 +38,7 @@ document.getElementById('d').textContent='📅 '+new Date().toLocaleDateString('
 navigator.geolocation.getCurrentPosition(p=>{fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&current=temperature_2m`).then(r=>r.json()).then(x=>{document.getElementById('w').textContent='🌦 '+x.current.temperature_2m+'°C'})});
 </script>
 <p id="d"></p><p id="w">🌦 Weather loading...</p>
-<button onclick="location.href='tel:112'" style="background:red;color:white;border:0;padding:12px 25px;border-radius:20px;font-size:18px">🆘 SOS - 112</button>
+<script><button onclick="location.href='tel:112'" style="background:red;color:white;border:0;padding:12px 25px;border-radius:20px;font-size:18px">🆘 SOS - 112</button>
 </div>
 <script>
 document.getElementById('d').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
