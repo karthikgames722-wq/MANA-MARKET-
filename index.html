@@ -81,7 +81,7 @@ gObs=gObs.filter(o=>o.y<420);gItems=gItems.filter(o=>o.y<420);gScore++;
 document.getElementById('gInfo').innerText=gName+' | Level: '+level+' / 500 | Score: '+gScore;
 requestAnimationFrame(gLoop);
 }
-</script><script>
+</script></script>
 <script>let deferred;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;install.style.display='block'});
 install.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice}};
