@@ -77,8 +77,7 @@ if(Math.abs(o.x-gx)<35&&Math.abs(o.y-gy)<35){gRun=false;alert(gName+' Game Over!
 gItems.forEach(o=>{o.y+=speed;gctx.fillText(item,o.x,o.y);
 if(Math.abs(o.x-gx)<35&&Math.abs(o.y-gy)<35){gScore+=50;o.y=500}});
 gObs=gObs.filter(o=>o.y<420);gItems=gItems.filter(o=>o.y<420);gScore++;
- if(gScore>=500){gRun=false;document.getElementById('gInfo').innerText='🏆 You Win! Score: '+gScore;return;}
-document.getElementById('gInfo').innerText=gName+' | Level: '+level+' / 500 | Score: '+gScore;
+if(gScore>=500){gRun=false;document.getElementById('gInfo').innerText='🏆 You Win! Score: '+gScore;return;}
 requestAnimationFrame(gLoop);
 }
 </script></script>
