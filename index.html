@@ -50,8 +50,9 @@ navigator.geolocation.getCurrentPosition(p=>{fetch(`https://api.open-meteo.com/v
  <div style="text-align:center"><h3>🏃 Oori Parugu</h3>
 <p id="oInfo">Score: 0 | Level: 1 / 500</p>
 <canvas id="oGame" width="320" height="400" style="background:#87ceeb"></canvas><br>
+<button onclick="oX-=30">⬅</button>
 <button onclick="oStart()">▶ Start</button>
-<button onclick="oX-=30">⬅</button><button onclick="oX+=30">➡</button></div>
+<button onclick="oX+=30">➡</button></div>
 <script>
 let oCtx=document.getElementById('oGame').getContext('2d'),oX=140,oScore=0,oRun=false,oObs=[],oCoins=[];
 function oStart(){oX=140;oScore=0;oObs=[];oCoins=[];oRun=true;oLoop()}
