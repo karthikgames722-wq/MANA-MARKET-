@@ -85,20 +85,3 @@ function show(){
 }
 q.oninput=show;
 fetch(url).then(r=>r.text()).then(t=>{rows=parse(t).slice(1);show()}).catch(()=>list.textContent='Sheet load avvaledhu');
-</script><div id="loginBox" style="position:fixed;inset:0;background:#fff;z-index:9999;text-align:center;padding-top:80px">
-<h2>📱 MANA MARKET</h2>
-<input id="phone" placeholder="Phone number" style="padding:12px;font-size:18px"><br><br>
-<button onclick="sendOTP()">OTP Pampu</button><br><br>
-<input id="otp" placeholder="OTP" style="padding:12px;font-size:18px"><br><br>
-<button onclick="verifyOTP()">Login</button>
-<div id="recaptcha"></div></div>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script>
-firebase.initializeApp({apiKey:"AIzaSyBfnRUheuYQZ9mTBx7HqFlG6K4gAYsA_wE",authDomain:"mana-market-d8ef7.firebaseapp.com",projectId:"mana-market-d8ef7",storageBucket:"mana-market-d8ef7.firebasestorage.app",messagingSenderId:"24395927537",appId:"1:24395927537:web:46487a0bab11929b61fe50"});
-let confirmResult;
-window.recaptchaVerifier=new firebase.auth.RecaptchaVerifier('recaptcha',{size:'invisible'});
-function sendOTP(){let n='+91'+document.getElementById('phone').value;firebase.auth().signInWithPhoneNumber(n,window.recaptchaVerifier).then(r=>{confirmResult=r;alert('OTP vachindhi!')}).catch(e=>alert(e.message))}
-function verifyOTP(){confirmResult.confirm(document.getElementById('otp').value).then(()=>{document.getElementById('loginBox').style.display='none';alert('Login ayyav ✅')}).catch(()=>alert('OTP thappu'))}
-firebase.auth().onAuthStateChanged(u=>{if(u)document.getElementById('loginBox').style.display='none'});
-</script></body></html>
