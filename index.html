@@ -85,3 +85,4 @@ function show(){
 }
 q.oninput=show;
 fetch(url).then(r=>r.text()).then(t=>{rows=parse(t).slice(1);show()}).catch(()=>list.textContent='Sheet load avvaledhu');
+</script></body></html>
